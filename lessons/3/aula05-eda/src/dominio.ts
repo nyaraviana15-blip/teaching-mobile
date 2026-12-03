@@ -12,7 +12,7 @@ export interface IndicadorEDA {
 }
 
 export const INDICADORES: IndicadorEDA[] = [
-  { id: 1, titulo: "Frequência média", valor: 88, meta: 90, unidade: "%", situacao: "atencao" },
+  { id: 1, titulo: "Frequência média", valor: 92, meta: 90, unidade: "%", situacao: "adequado" },
   { id: 2, titulo: "Atividades entregues", valor: 94, meta: 90, unidade: "%", situacao: "adequado" },
   { id: 3, titulo: "Estudantes em acompanhamento", valor: 7, meta: 5, unidade: "estudantes", situacao: "atencao" },
 ];
