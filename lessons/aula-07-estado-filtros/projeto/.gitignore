@@ -1,4 +1,7 @@
-node_modules/
-.expo/
-dist/
-entrega/
+{
+  "node_modules/": true,
+  "entrega/": true,
+  ".expo/": true,
+  "dist/": true,
+  "web-build/": true
+}
