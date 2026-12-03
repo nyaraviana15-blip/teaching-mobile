@@ -45,7 +45,7 @@ const INDICADORES: IndicadorEDA[] = [
     valor: 7,
     meta: 5,
     unidade: "estudantes",
-    situacao: "atencao",
+    situacao: "adequado",
   },
 ];
 
