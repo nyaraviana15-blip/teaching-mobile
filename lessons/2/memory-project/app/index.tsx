@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 // TODO 1: troque string por "Relato" | "Lugar" | "Celebração".
-type CategoriaMemoria = string;
+type CategoriaMemoria = "Relato" | "Lugar" | "Celebração";
 
 interface Memoria {
   id: number;
@@ -18,6 +18,7 @@ interface Memoria {
   categoria: CategoriaMemoria;
   resumo: string;
   // TODO 2: acrescente ano como propriedade number opcional.
+  ano?: number;
 }
 
 // Dados inteiramente fictícios para uso didático.
@@ -28,6 +29,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia A",
     categoria: "Relato",
     resumo: "Um relato simulado sobre caminhos usados entre casas e roçados.",
+    ano: 1978,
   },
   {
     id: 2,
@@ -35,6 +37,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia B",
     categoria: "Lugar",
     resumo: "Uma descrição simulada de um espaço de encontro comunitário.",
+    ano: 2004,
   },
   {
     id: 3,
@@ -44,6 +47,12 @@ const MEMORIAS: Memoria[] = [
     resumo: "Um registro simulado sobre partilha, música e memória coletiva.",
   },
 ];
+
+// TODO 3: função com parâmetro e retorno tipados.
+function criarLegenda(memoria: Memoria): string {
+  const base = `${memoria.categoria} · ${memoria.comunidade}`;
+  return memoria.ano === undefined ? base : `${base} · ${memoria.ano}`;
+}
 
 type CartaoMemoriaProps = {
   memoria: Memoria;
@@ -62,10 +71,7 @@ function CartaoMemoria({
       style={[styles.cartao, selecionada && styles.cartaoSelecionado]}
     >
       <Text style={styles.tituloCartao}>{memoria.titulo}</Text>
-      {/* TODO 3: crie criarLegenda(memoria: Memoria): string e use aqui. */}
-      <Text style={styles.legenda}>
-        {memoria.categoria} · {memoria.comunidade}
-      </Text>
+      <Text style={styles.legenda}>{criarLegenda(memoria)}</Text>
       <Text style={styles.acao}>
         {selecionada ? "Toque para fechar" : "Toque para conhecer"}
       </Text>
@@ -80,9 +86,9 @@ export default function Index() {
     (memoria) => memoria.id === idSelecionada,
   );
 
+  // TODO 4: alterna entre selecionar e remover a seleção.
   function alternarSelecao(id: number): void {
-    // TODO 4: se o mesmo id já estiver selecionado, grave null.
-    setIdSelecionada(id);
+    setIdSelecionada((atual) => (atual === id ? null : id));
   }
 
   return (
@@ -114,7 +120,12 @@ export default function Index() {
             <Text style={styles.textoDetalhes}>
               {memoriaSelecionada.resumo}
             </Text>
-            {/* TODO 5: mostre o ano somente quando ele existir. */}
+            {/* TODO 5: o ano aparece somente quando existir. */}
+            {memoriaSelecionada.ano !== undefined && (
+              <Text style={styles.textoDetalhes}>
+                Ano: {memoriaSelecionada.ano}
+              </Text>
+            )}
           </View>
         ) : (
           <Text style={styles.vazio}>Nenhuma memória selecionada.</Text>
@@ -224,4 +235,3 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 });
-

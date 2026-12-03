@@ -8,51 +8,52 @@ import {
   View,
 } from "react-native";
 
-// TODO 1: troque string por "adequado" | "atencao".
-type SituacaoIndicador = string;
-
-type UnidadeIndicador = "%" | "p.p." | "estudantes";
+// TODO 1: restrinja as situações aceitas pelo painel.
+type SituacaoIndicador = "adequado" | "atencao";
 
 interface IndicadorEDA {
   id: number;
   titulo: string;
-  valor: number;
-  meta: number;
-  unidade: UnidadeIndicador;
   situacao: SituacaoIndicador;
+  valor: number;
+  unidade: string;
+  descricao: string;
 }
 
-// Dados inteiramente fictícios, agregados e sem identificação pessoal.
+// Indicadores inteiramente fictícios e agregados, para uso didático.
 const INDICADORES: IndicadorEDA[] = [
   {
     id: 1,
     titulo: "Frequência média",
+    situacao: "adequado",
     valor: 88,
-    meta: 90,
     unidade: "%",
-    situacao: "atencao",
+    descricao: "Percentual simulado de presença nas aulas.",
   },
   {
     id: 2,
     titulo: "Atividades entregues",
-    valor: 94,
-    meta: 90,
-    unidade: "%",
     situacao: "adequado",
+    valor: 3,
+    unidade: "p.p.",
+    descricao: "Variação simulada em pontos percentuais.",
   },
   {
     id: 3,
     titulo: "Estudantes em acompanhamento",
-    valor: 7,
-    meta: 5,
-    unidade: "estudantes",
     situacao: "atencao",
+    valor: 7,
+    unidade: "estudantes",
+    descricao: "Quantidade fictícia de acompanhamentos pedagógicos.",
   },
 ];
 
-function formatarValor(valor: number, unidade: UnidadeIndicador): string {
-  // TODO 2: use espaço antes de "estudantes" e não use espaço nos símbolos.
-  return `${valor}${unidade}`;
+// TODO 2: a unidade acompanha o número, com espaço quando necessário.
+function formatarValor(indicador: IndicadorEDA): string {
+  if (indicador.unidade === "estudantes") {
+    return `${indicador.valor} ${indicador.unidade}`;
+  }
+  return `${indicador.valor}${indicador.unidade}`;
 }
 
 type CartaoIndicadorProps = {
@@ -61,21 +62,14 @@ type CartaoIndicadorProps = {
 
 function CartaoIndicador({ indicador }: CartaoIndicadorProps) {
   const emAtencao = indicador.situacao === "atencao";
-
   return (
     <View style={[styles.cartao, emAtencao && styles.cartaoAtencao]}>
-      <View style={styles.linhaTitulo}>
-        <Text style={styles.tituloCartao}>{indicador.titulo}</Text>
-        <Text style={[styles.situacao, emAtencao && styles.situacaoAtencao]}>
-          {emAtencao ? "ATENÇÃO" : "ADEQUADO"}
-        </Text>
-      </View>
-      <Text style={styles.valor}>
-        {formatarValor(indicador.valor, indicador.unidade)}
+      <Text style={styles.tituloCartao}>{indicador.titulo}</Text>
+      <Text style={styles.valor}>{formatarValor(indicador)}</Text>
+      <Text style={styles.situacao}>
+        {emAtencao ? "Em atenção" : "Adequado"}
       </Text>
-      <Text style={styles.meta}>
-        Meta didática: {formatarValor(indicador.meta, indicador.unidade)}
-      </Text>
+      <Text style={styles.descricao}>{indicador.descricao}</Text>
     </View>
   );
 }
@@ -83,35 +77,39 @@ function CartaoIndicador({ indicador }: CartaoIndicadorProps) {
 export default function Index() {
   const [somenteAtencao, setSomenteAtencao] = useState<boolean>(false);
 
-  // TODO 3: filtre os indicadores quando somenteAtencao for true.
-  const indicadoresVisiveis = INDICADORES;
+  // TODO 3: o painel mostra todos ou apenas os indicadores em atenção.
+  const indicadoresVisiveis = somenteAtencao
+    ? INDICADORES.filter((indicador) => indicador.situacao === "atencao")
+    : INDICADORES;
 
+  // TODO 4: alterna o filtro a partir do estado anterior.
   function alternarFiltro(): void {
-    // TODO 4: alterne com base no valor anterior.
-    setSomenteAtencao(true);
+    setSomenteAtencao((atual) => !atual);
   }
 
   return (
     <SafeAreaView style={styles.tela}>
       <ScrollView contentContainerStyle={styles.conteudo}>
-        <Text style={styles.marca}>IFMA · PROTÓTIPO DIDÁTICO</Text>
-        <Text style={styles.titulo}>Painel EDA</Text>
+        <Text style={styles.marca}>IFMA · PAINEL DIDÁTICO</Text>
+        <Text style={styles.titulo}>Permanência Estudantil</Text>
         <Text style={styles.introducao}>
-          Indicadores simulados de permanência estudantil.
+          Indicadores fictícios e agregados, usados apenas em aula.
         </Text>
 
-        <View style={styles.controles}>
-          <Pressable
-            onPress={alternarFiltro}
-            style={[styles.botao, somenteAtencao && styles.botaoAtivo]}
-          >
-            <Text style={[styles.textoBotao, somenteAtencao && styles.textoBotaoAtivo]}>
-              {somenteAtencao ? "Mostrar todos" : "Somente atenção"}
-            </Text>
-          </Pressable>
-          {/* TODO 5: mostre indicadoresVisiveis.length. */}
-          <Text style={styles.contagem}>{INDICADORES.length} exibidos</Text>
-        </View>
+        <Pressable
+          onPress={alternarFiltro}
+          style={styles.botao}
+          accessibilityRole="button"
+        >
+          <Text style={styles.textoBotao}>
+            {somenteAtencao ? "Mostrar todos" : "Somente atenção"}
+          </Text>
+        </Pressable>
+
+        {/* TODO 5: a contagem acompanha os cartões realmente visíveis. */}
+        <Text style={styles.contagem}>
+          {indicadoresVisiveis.length} de {INDICADORES.length} indicadores
+        </Text>
 
         <View style={styles.lista}>
           {indicadoresVisiveis.map((indicador) => (
@@ -120,7 +118,7 @@ export default function Index() {
         </View>
 
         <Text style={styles.aviso}>
-          Dados fictícios e agregados: não representam uma turma ou estudantes reais.
+          Dados fictícios: não representam estudantes, turmas ou setores reais.
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -154,86 +152,69 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     marginTop: 8,
   },
-  controles: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 20,
-  },
   botao: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#166534",
-    borderRadius: 999,
-    borderWidth: 2,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  botaoAtivo: {
     backgroundColor: "#166534",
+    borderRadius: 10,
+    marginTop: 18,
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: 18,
   },
   textoBotao: {
-    color: "#166534",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  textoBotaoAtivo: {
     color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
+    textAlign: "center",
   },
   contagem: {
-    color: "#64748B",
-    fontSize: 14,
+    color: "#334155",
+    fontSize: 15,
+    fontWeight: "700",
+    marginTop: 14,
   },
   lista: {
-    marginTop: 16,
+    marginTop: 12,
   },
   cartao: {
     backgroundColor: "#FFFFFF",
-    borderColor: "#BBF7D0",
-    borderLeftWidth: 6,
+    borderColor: "#CBD5E1",
     borderRadius: 12,
+    borderWidth: 2,
     marginBottom: 12,
     padding: 16,
   },
   cartaoAtencao: {
-    borderColor: "#B91C1C",
-  },
-  linhaTitulo: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    backgroundColor: "#FEF3C7",
+    borderColor: "#B45309",
   },
   tituloCartao: {
     color: "#0F172A",
-    flex: 1,
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: "700",
-    paddingRight: 8,
-  },
-  situacao: {
-    color: "#166534",
-    fontSize: 11,
-    fontWeight: "800",
-  },
-  situacaoAtencao: {
-    color: "#B91C1C",
   },
   valor: {
     color: "#166534",
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: "800",
-    marginTop: 12,
+    marginTop: 6,
   },
-  meta: {
-    color: "#64748B",
+  situacao: {
+    color: "#475569",
     fontSize: 14,
+    fontWeight: "700",
     marginTop: 4,
+  },
+  descricao: {
+    color: "#475569",
+    fontSize: 14,
+    lineHeight: 21,
+    marginTop: 8,
   },
   aviso: {
     color: "#64748B",
     fontSize: 12,
     lineHeight: 18,
-    marginTop: 12,
+    marginTop: 20,
     textAlign: "center",
   },
 });
-
