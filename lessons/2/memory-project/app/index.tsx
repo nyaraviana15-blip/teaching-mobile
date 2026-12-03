@@ -8,7 +8,6 @@ import {
   View,
 } from "react-native";
 
-// TODO 1: troque string por "Relato" | "Lugar" | "Celebração".
 type CategoriaMemoria = "Relato" | "Lugar" | "Celebração";
 
 interface Memoria {
@@ -17,7 +16,6 @@ interface Memoria {
   comunidade: string;
   categoria: CategoriaMemoria;
   resumo: string;
-  // TODO 2: acrescente ano como propriedade number opcional.
   ano?: number;
 }
 
@@ -29,7 +27,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia A",
     categoria: "Relato",
     resumo: "Um relato simulado sobre caminhos usados entre casas e roçados.",
-    ano: 1978,
+    ano: 1964,
   },
   {
     id: 2,
@@ -37,7 +35,7 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia B",
     categoria: "Lugar",
     resumo: "Uma descrição simulada de um espaço de encontro comunitário.",
-    ano: 2004,
+    ano: 1982,
   },
   {
     id: 3,
@@ -48,10 +46,9 @@ const MEMORIAS: Memoria[] = [
   },
 ];
 
-// TODO 3: função com parâmetro e retorno tipados.
 function criarLegenda(memoria: Memoria): string {
-  const base = `${memoria.categoria} · ${memoria.comunidade}`;
-  return memoria.ano === undefined ? base : `${base} · ${memoria.ano}`;
+  const anoTexto = memoria.ano ? ` · ${memoria.ano}` : "";
+  return `${memoria.categoria} · ${memoria.comunidade}${anoTexto}`;
 }
 
 type CartaoMemoriaProps = {
@@ -86,9 +83,8 @@ export default function Index() {
     (memoria) => memoria.id === idSelecionada,
   );
 
-  // TODO 4: alterna entre selecionar e remover a seleção.
   function alternarSelecao(id: number): void {
-    setIdSelecionada((atual) => (atual === id ? null : id));
+    setIdSelecionada((estadoAnterior) => (estadoAnterior === id ? null : id));
   }
 
   return (
@@ -120,11 +116,8 @@ export default function Index() {
             <Text style={styles.textoDetalhes}>
               {memoriaSelecionada.resumo}
             </Text>
-            {/* TODO 5: o ano aparece somente quando existir. */}
             {memoriaSelecionada.ano !== undefined && (
-              <Text style={styles.textoDetalhes}>
-                Ano: {memoriaSelecionada.ano}
-              </Text>
+              <Text style={styles.textoDetalhes}>Ano: {memoriaSelecionada.ano}</Text>
             )}
           </View>
         ) : (
@@ -235,3 +228,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 });
+
