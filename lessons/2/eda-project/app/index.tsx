@@ -101,6 +101,7 @@ export default function Index() {
         <View style={styles.controles}>
           <Pressable
             onPress={alternarFiltro}
+            accessibilityRole="button"
             style={[styles.botao, somenteAtencao && styles.botaoAtivo]}
           >
             <Text style={[styles.textoBotao, somenteAtencao && styles.textoBotaoAtivo]}>

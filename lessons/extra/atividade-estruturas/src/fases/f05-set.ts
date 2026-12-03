@@ -3,7 +3,6 @@
  * Edite somente os TODOs deste arquivo.
  * Verificação: npm run check
  */
-import { TODO } from "../lib/todo";
 
 // TODO F05-A01
 export function criarTecnologias(): Set<string> {
