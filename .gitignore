@@ -1,17 +1,45 @@
-<script setup>
-import AppHeader from './components/AppHeader.vue'
-import ProjectCard from './components/ProjectCard.vue'
-import AppFooter from './components/AppFooter.vue'
-</script>
+# Dependências
+node_modules/
 
-<template>
-  <div class="page-shell">
-    <AppHeader />
+# Expo
+.expo/
+.expo-shared/
 
-    <main>
-      <ProjectCard />
-    </main>
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-    <AppFooter />
-  </div>
-</template>
+# Build / cache
+dist/
+build/
+web-build/
+.cache/
+.metro-health-check*
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Arquivos temporários
+*.tmp
+*.temp
+qa-output/
+
+# Projeto-base temporário
+lessons/2/_expo-base/
+
+# ZIP temporário da atividade
+lessons/2/eda-project.zip
